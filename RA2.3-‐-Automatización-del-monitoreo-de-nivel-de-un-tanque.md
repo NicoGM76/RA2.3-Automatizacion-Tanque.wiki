@@ -124,3 +124,49 @@ STOP  ────►     RUN              ─► H2 - Bajo
                                    ► H3 - Alto
                                    ► H4 - Vacío
                                    ► H5 - Error
+
+
+
+# 5. Pruebas y resultados
+
+## Validación en CODESYS
+
+La primera etapa de validación se realizó en CODESYS utilizando el runtime de simulación y la HMI desarrollada para el proyecto.
+
+Se comprobaron las ocho combinaciones posibles de las señales B1, B2 y B3. También se verificó el funcionamiento de START, STOP y la variable interna RUN.
+
+Los resultados obtenidos coincidieron con la tabla de verdad planteada durante el diseño.
+
+| B1 | B2 | B3 | Resultado esperado | Resultado CODESYS |
+|---:|---:|---:|---|---|
+| 0 | 0 | 0 | H4 - Tanque vacío | ✅ Correcto |
+| 1 | 0 | 0 | H2 - Nivel bajo | ✅ Correcto |
+| 1 | 1 | 0 | H1 - Nivel correcto | ✅ Correcto |
+| 1 | 1 | 1 | H3 - Nivel alto | ✅ Correcto |
+| 0 | 1 | 0 | H5 - Error | ✅ Correcto |
+| 0 | 0 | 1 | H5 - Error | ✅ Correcto |
+| 1 | 0 | 1 | H5 - Error | ✅ Correcto |
+| 0 | 1 | 1 | H5 - Error | ✅ Correcto |
+
+También se comprobó que al activar START la variable RUN permanece habilitada y que al utilizar STOP se deshabilita el sistema y se apagan las salidas.
+
+---
+
+## Validación en OpenPLC
+
+La lógica desarrollada en CODESYS fue reproducida en OpenPLC mediante Ladder Diagram.
+
+Las entradas físicas correspondientes a START, STOP, B1, B2 y B3 fueron conectadas al Arduino UNO.
+
+Durante las pruebas se verificó que OpenPLC detecta correctamente los cambios realizados mediante los pulsadores y switches físicos.
+
+Esto permitió comprobar la comunicación entre:
+
+```text
+Pulsadores / Switches
+        ↓
+    Arduino UNO
+        ↓
+      OpenPLC
+        ↓
+    Lógica Ladder
